@@ -1,0 +1,268 @@
+/* ==========================================================================
+   RESPONSIVE DESIGN & ACCESSIBILITY (a11y)
+   ========================================================================== */
+
+/* ==========================================================================
+   1. TABLET STYLES (768px - 1023px)
+   ========================================================================== */
+
+@media (max-width: 1023px) {
+  .page-wrapper {
+    padding: 1.5rem 1.25rem 0;
+  }
+
+  .orb-top-right {
+    width: 200px;
+    height: 200px;
+    top: -60px;
+    right: -60px;
+  }
+
+  .hero-name {
+    font-size: clamp(2.4rem, 6.8vw, 4.8rem);
+  }
+
+  .word--gonzalo,
+  .word--roberto,
+  .word--vargas,
+  .word--alpas {
+    text-shadow:
+      1px 1px 0 var(--color-dark),
+      2px 2px 0 var(--color-dark),
+      3px 3px 0 var(--color-dark),
+      4px 4px 0 var(--color-dark),
+      5px 5px 0 var(--color-dark),
+      8px 8px 14px rgba(0, 0, 0, 0.2);
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+  }
+
+  .scene-viewport {
+    height: 340px;
+  }
+
+  .scene-stage {
+    transform: scale(0.85) rotateX(60deg) rotateZ(-45deg);
+  }
+}
+
+/* ==========================================================================
+   2. MOBILE STYLES (< 768px)
+   ========================================================================== */
+
+@media (max-width: 767px) {
+  .page-wrapper {
+    padding: 1rem 1rem 0;
+  }
+
+  .orb-top-right {
+    width: 150px;
+    height: 150px;
+    top: -50px;
+    right: -50px;
+    opacity: 0.85;
+  }
+
+  .logo {
+    width: 68px;
+    height: 68px;
+  }
+
+  .hero-kicker-wrapper {
+    margin-bottom: 1rem;
+  }
+
+  .hero-kicker {
+    font-size: 0.72rem;
+    padding: 0.35rem 0.85rem;
+  }
+
+  .hero-name {
+    font-size: clamp(2.1rem, 9.5vw, 3.4rem);
+    line-height: 1.05;
+    gap: 0.5rem;
+  }
+
+  .hero-name__line {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .hero-name__word {
+    display: block;
+    width: auto;
+  }
+
+  /* Layered 3D text shadow adjusted for smaller screens */
+  .word--gonzalo {
+    text-shadow:
+      1px 1px 0 var(--color-blue-dark),
+      2px 2px 0 var(--color-blue-dark),
+      3px 3px 0 var(--color-blue-darker),
+      4px 4px 0 var(--color-orange),
+      5px 5px 0 var(--color-orange-dark),
+      7px 7px 12px rgba(20, 69, 143, 0.3);
+  }
+
+  .word--roberto {
+    text-shadow:
+      1px 1px 0 var(--color-yellow-dark),
+      2px 2px 0 var(--color-yellow-dark),
+      3px 3px 0 var(--color-yellow-darker),
+      4px 4px 0 var(--color-red),
+      5px 5px 0 var(--color-red-dark),
+      7px 7px 12px rgba(196, 142, 21, 0.3);
+  }
+
+  .word--vargas {
+    text-shadow:
+      1px 1px 0 var(--color-blue-dark),
+      2px 2px 0 var(--color-blue-dark),
+      3px 3px 0 var(--color-blue-darker),
+      4px 4px 0 var(--color-red),
+      5px 5px 0 var(--color-red-dark),
+      7px 7px 12px rgba(20, 69, 143, 0.3);
+  }
+
+  .word--alpas {
+    text-shadow:
+      1px 1px 0 var(--color-orange-dark),
+      2px 2px 0 var(--color-orange-dark),
+      3px 3px 0 var(--color-orange-darker),
+      4px 4px 0 var(--color-yellow),
+      5px 5px 0 var(--color-yellow-dark),
+      7px 7px 12px rgba(185, 106, 11, 0.3);
+  }
+
+  .academic-info {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .academic-badge {
+    justify-content: center;
+    padding: 0.65rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .contact-section {
+    margin-top: 2rem;
+    width: 100%;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .contact-card {
+    padding: 1rem 1.1rem;
+  }
+
+  .contact-card__icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .contact-card__value {
+    font-size: 0.85rem;
+  }
+
+  /* Compact Isometric Scene for mobile */
+  .isometric-scene-section {
+    margin-top: 2.5rem;
+  }
+
+  .scene-viewport {
+    height: 280px;
+  }
+
+  .scene-stage {
+    transform: scale(0.68) rotateX(60deg) rotateZ(-45deg);
+  }
+
+  .decor-shape {
+    opacity: 0.35;
+  }
+}
+
+/* Very Small Mobile (< 380px) */
+@media (max-width: 380px) {
+  .hero-name {
+    font-size: 1.85rem;
+  }
+
+  .contact-card__value {
+    font-size: 0.78rem;
+  }
+
+  .scene-stage {
+    transform: scale(0.58) rotateX(60deg) rotateZ(-45deg);
+  }
+}
+
+/* ==========================================================================
+   3. PREFERS-REDUCED-MOTION (Accessibility)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .orb-top-right,
+  .iso-float,
+  .scene-title-badge__indicator {
+    animation: none !important;
+  }
+
+  .hero-name__word:hover,
+  .academic-badge:hover,
+  .contact-card:hover,
+  .logo:hover,
+  .iso-cube:hover {
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   4. PRINT STYLES
+   ========================================================================== */
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .bg-decorations,
+  .orb-top-right,
+  .isometric-scene-section,
+  .contact-card__copy-btn,
+  .toast-container {
+    display: none !important;
+  }
+
+  .hero-name__word {
+    color: #000000 !important;
+    text-shadow: none !important;
+  }
+
+  .academic-badge,
+  .contact-card {
+    border: 1px solid #000000 !important;
+    box-shadow: none !important;
+  }
+}

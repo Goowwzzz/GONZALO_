@@ -1,0 +1,243 @@
+/* ==========================================================================
+   HERO SECTION & 3D BLOCKY TYPOGRAPHY
+   ========================================================================== */
+
+.hero {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1rem 0 1.5rem;
+  z-index: var(--z-content);
+}
+
+/* ==========================================================================
+   1. KICKER (3D Capsule Treatment)
+   ========================================================================== */
+
+.hero-kicker-wrapper {
+  margin-bottom: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 1.1rem;
+  background: var(--color-white);
+  border: 2px solid var(--color-dark);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-dark);
+  box-shadow: 0 4px 0 var(--color-dark), var(--shadow-subtle);
+  transition: transform var(--transition-bounce), box-shadow var(--transition-bounce);
+  user-select: none;
+}
+
+.hero-kicker:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--color-dark), var(--shadow-card);
+}
+
+.hero-kicker__tag {
+  color: var(--color-blue);
+}
+
+.hero-kicker__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-orange);
+  box-shadow: 0 0 0 2px var(--color-yellow);
+}
+
+.hero-kicker__school {
+  color: var(--color-dark);
+}
+
+/* ==========================================================================
+   2. MONUMENTAL 3D NAME (Source of Truth Visuals)
+   ========================================================================== */
+
+.hero-name-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0.25rem 0 1.25rem;
+  perspective: 1000px;
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.75rem, 7.8vw, 6.5rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+  user-select: none;
+}
+
+.hero-name__line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4em;
+  width: 100%;
+}
+
+.hero-name__word {
+  display: inline-block;
+  position: relative;
+  transition: transform var(--transition-bounce), filter var(--transition-fast);
+  cursor: default;
+  will-change: transform;
+}
+
+.hero-name__word:hover {
+  transform: translateY(-6px) scale(1.02);
+}
+
+/* --------------------------------------------------------------------------
+   WORD 1: GONZALO (Blue / Orange Extrusion)
+   -------------------------------------------------------------------------- */
+.word--gonzalo {
+  color: var(--color-blue);
+  text-shadow:
+    1px 1px 0 var(--color-blue-dark),
+    2px 2px 0 var(--color-blue-dark),
+    3px 3px 0 var(--color-blue-dark),
+    4px 4px 0 var(--color-blue-darker),
+    5px 5px 0 var(--color-blue-darker),
+    6px 6px 0 var(--color-orange),
+    7px 7px 0 var(--color-orange-dark),
+    8px 8px 0 var(--color-orange-dark),
+    10px 10px 16px rgba(20, 69, 143, 0.35);
+}
+
+.word--gonzalo:hover {
+  text-shadow:
+    1px 1px 0 var(--color-blue-dark),
+    2px 2px 0 var(--color-blue-dark),
+    3px 3px 0 var(--color-blue-dark),
+    4px 4px 0 var(--color-blue-darker),
+    5px 5px 0 var(--color-blue-darker),
+    6px 6px 0 var(--color-blue-darker),
+    7px 7px 0 var(--color-orange),
+    8px 8px 0 var(--color-orange),
+    9px 9px 0 var(--color-orange-dark),
+    10px 10px 0 var(--color-orange-dark),
+    14px 14px 22px rgba(242, 148, 30, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   WORD 2: ROBERTO (Yellow / Red Extrusion)
+   -------------------------------------------------------------------------- */
+.word--roberto {
+  color: var(--color-yellow);
+  text-shadow:
+    1px 1px 0 var(--color-yellow-dark),
+    2px 2px 0 var(--color-yellow-dark),
+    3px 3px 0 var(--color-yellow-dark),
+    4px 4px 0 var(--color-yellow-darker),
+    5px 5px 0 var(--color-yellow-darker),
+    6px 6px 0 var(--color-red),
+    7px 7px 0 var(--color-red-dark),
+    8px 8px 0 var(--color-red-dark),
+    10px 10px 16px rgba(196, 142, 21, 0.35);
+}
+
+.word--roberto:hover {
+  text-shadow:
+    1px 1px 0 var(--color-yellow-dark),
+    2px 2px 0 var(--color-yellow-dark),
+    3px 3px 0 var(--color-yellow-dark),
+    4px 4px 0 var(--color-yellow-darker),
+    5px 5px 0 var(--color-yellow-darker),
+    6px 6px 0 var(--color-yellow-darker),
+    7px 7px 0 var(--color-red),
+    8px 8px 0 var(--color-red),
+    9px 9px 0 var(--color-red-dark),
+    10px 10px 0 var(--color-red-dark),
+    14px 14px 22px rgba(226, 59, 46, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   WORD 3: VARGAS (Blue / Red Extrusion)
+   -------------------------------------------------------------------------- */
+.word--vargas {
+  color: var(--color-blue);
+  text-shadow:
+    1px 1px 0 var(--color-blue-dark),
+    2px 2px 0 var(--color-blue-dark),
+    3px 3px 0 var(--color-blue-dark),
+    4px 4px 0 var(--color-blue-darker),
+    5px 5px 0 var(--color-blue-darker),
+    6px 6px 0 var(--color-red),
+    7px 7px 0 var(--color-red-dark),
+    8px 8px 0 var(--color-red-dark),
+    10px 10px 16px rgba(20, 69, 143, 0.35);
+}
+
+.word--vargas:hover {
+  text-shadow:
+    1px 1px 0 var(--color-blue-dark),
+    2px 2px 0 var(--color-blue-dark),
+    3px 3px 0 var(--color-blue-dark),
+    4px 4px 0 var(--color-blue-darker),
+    5px 5px 0 var(--color-blue-darker),
+    6px 6px 0 var(--color-blue-darker),
+    7px 7px 0 var(--color-red),
+    8px 8px 0 var(--color-red),
+    9px 9px 0 var(--color-red-dark),
+    10px 10px 0 var(--color-red-dark),
+    14px 14px 22px rgba(226, 59, 46, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   WORD 4: ALPAS (Orange / Yellow Extrusion)
+   -------------------------------------------------------------------------- */
+.word--alpas {
+  color: var(--color-orange);
+  text-shadow:
+    1px 1px 0 var(--color-orange-dark),
+    2px 2px 0 var(--color-orange-dark),
+    3px 3px 0 var(--color-orange-dark),
+    4px 4px 0 var(--color-orange-darker),
+    5px 5px 0 var(--color-orange-darker),
+    6px 6px 0 var(--color-yellow),
+    7px 7px 0 var(--color-yellow-dark),
+    8px 8px 0 var(--color-yellow-dark),
+    10px 10px 16px rgba(185, 106, 11, 0.35);
+}
+
+.word--alpas:hover {
+  text-shadow:
+    1px 1px 0 var(--color-orange-dark),
+    2px 2px 0 var(--color-orange-dark),
+    3px 3px 0 var(--color-orange-dark),
+    4px 4px 0 var(--color-orange-darker),
+    5px 5px 0 var(--color-orange-darker),
+    6px 6px 0 var(--color-orange-darker),
+    7px 7px 0 var(--color-yellow),
+    8px 8px 0 var(--color-yellow),
+    9px 9px 0 var(--color-yellow-dark),
+    10px 10px 0 var(--color-yellow-dark),
+    14px 14px 22px rgba(245, 185, 46, 0.4);
+}
