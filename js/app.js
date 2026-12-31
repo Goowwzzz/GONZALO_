@@ -51,11 +51,58 @@
     card.addEventListener("pointerleave", () => { card.style.transform = ""; });
   });
 
-  // Aparición al hacer scroll
+  // Títulos: cada letra en su propio <span> para que aparezcan una por una
+  document.querySelectorAll(".section__title, .hero__name").forEach((title) => {
+    let i = 0;
+    const walk = (node) => {
+      [...node.childNodes].forEach((n) => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          [...n.textContent].forEach((chr) => {
+            const s = document.createElement("span");
+            s.className = "char";
+            s.textContent = chr;
+            s.style.setProperty("--i", i++);
+            frag.appendChild(s);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && n.tagName !== "BR") walk(n);
+      });
+    };
+    walk(title);
+    title.setAttribute("aria-label", title.textContent);
+  });
+
+  // Elementos de cada sección aparecen en cascada
+  document.querySelectorAll("main > section").forEach((sec) => {
+    sec.querySelectorAll(".card, .hero__kicker, .hero__role, .hero__actions, .tags li").forEach((el, n) => {
+      el.classList.add("reveal");
+      el.style.setProperty("--d", (Math.min(n, 12) * 0.07).toFixed(2) + "s");
+    });
+  });
+
+  // Al entrar a una sección se animan sus elementos; al salir se esconden
+  // para que vuelvan a aparecer la próxima vez (efecto de "cambio de página")
   const io = new IntersectionObserver((entries) => {
-    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("visible"); io.unobserve(en.target); } });
-  }, { threshold: 0.15 });
-  document.querySelectorAll(".section__title, .card").forEach((el) => { el.classList.add("reveal"); io.observe(el); });
+    entries.forEach((en) => en.target.classList.toggle("in-view", en.isIntersecting));
+  }, { threshold: 0, rootMargin: "-15% 0px -15% 0px" });
+  document.querySelectorAll("main > section").forEach((s) => io.observe(s));
+  document.getElementById("inicio").classList.add("in-view");
+
+  // Indicador lateral de sección
+  const names = ["Inicio", "Sobre mí", "Habilidades", "Proyectos", "Servicios", "Trayectoria", "Contacto"];
+  const ind = document.createElement("div");
+  ind.className = "indicator mono";
+  ind.innerHTML = `<span class="indicator__num">01</span><span class="indicator__bar"><i></i></span><span class="indicator__name">${names[0]}</span>`;
+  document.body.appendChild(ind);
+  const num = ind.querySelector(".indicator__num"), nm = ind.querySelector(".indicator__name"), bar = ind.querySelector("i");
+  document.addEventListener("section-change", (e) => {
+    const i = e.detail;
+    ind.classList.remove("swap"); void ind.offsetWidth; ind.classList.add("swap");
+    num.textContent = String(i + 1).padStart(2, "0");
+    nm.textContent = names[i] || "";
+    bar.style.transform = `scaleY(${(i + 1) / names.length})`;
+  });
 
   // Copiar correo
   const toast = document.getElementById("toast");

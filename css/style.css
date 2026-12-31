@@ -148,10 +148,33 @@ main, .footer, .nav { position: relative; z-index: 2; }
 }
 .toast.show { transform: translate(-50%, 0); }
 
-/* Las tarjetas entran girando en 3D (se ve en celular y PC) */
-body { perspective: 1200px; }
-.reveal { opacity: 0; translate: 0 50px; rotate: x 28deg; transition: opacity .9s, translate .9s cubic-bezier(.2,.8,.2,1), rotate .9s cubic-bezier(.2,.8,.2,1); }
-.reveal.visible { opacity: 1; translate: 0 0; rotate: x 0deg; }
+/* ---- Animaciones de entrada por sección ---- */
+/* Letras de los títulos: suben girando una por una */
+.char { display: inline-block; white-space: pre; opacity: 0; translate: 0 .6em; rotate: x 90deg; filter: blur(6px);
+  transition: opacity .5s, translate .6s cubic-bezier(.2,.8,.2,1), rotate .6s cubic-bezier(.2,.8,.2,1), filter .5s;
+  transition-delay: calc(var(--i) * 0.03s); }
+.in-view .char { opacity: 1; translate: 0 0; rotate: x 0deg; filter: blur(0); }
+
+/* Tarjetas y bloques: entran en cascada con giro 3D */
+.reveal { opacity: 0; translate: 0 60px; rotate: x 35deg; scale: .94;
+  transition: opacity .7s, translate .9s cubic-bezier(.2,.8,.2,1), rotate .9s cubic-bezier(.2,.8,.2,1), scale .9s cubic-bezier(.2,.8,.2,1);
+  transition-delay: calc(var(--d, 0s) + .25s); }
+.in-view .reveal { opacity: 1; translate: 0 0; rotate: x 0deg; scale: 1; }
+section:not(.in-view) .reveal, section:not(.in-view) .char { transition-delay: 0s; transition-duration: .4s; }
+.card.reveal { transition-property: opacity, translate, rotate, scale, border-color, box-shadow; }
+.card { transition: transform .15s ease-out, border-color .3s, box-shadow .3s, opacity .7s, translate .9s cubic-bezier(.2,.8,.2,1), rotate .9s cubic-bezier(.2,.8,.2,1), scale .9s cubic-bezier(.2,.8,.2,1); }
+.section { perspective: 1200px; }
+
+/* Indicador lateral */
+.indicator { position: fixed; right: clamp(12px, 3vw, 36px); top: 50%; translate: 0 -50%; z-index: 9;
+  display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: .75rem; color: var(--muted); pointer-events: none; }
+.indicator__num { color: var(--cyan); font-size: 1rem; font-weight: 600; }
+.indicator__bar { width: 2px; height: 90px; background: var(--border); overflow: hidden; }
+.indicator__bar i { display: block; width: 100%; height: 100%; background: linear-gradient(var(--cyan), var(--violet));
+  transform-origin: top; transform: scaleY(.14); transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.indicator__name { writing-mode: vertical-rl; letter-spacing: .15em; text-transform: uppercase; }
+.indicator.swap .indicator__num, .indicator.swap .indicator__name { animation: swap .6s cubic-bezier(.2,.8,.2,1); }
+@keyframes swap { from { opacity: 0; translate: 0 12px; } }
 
 @keyframes blink { 50% { opacity: 0; } }
 
@@ -174,8 +197,11 @@ body { perspective: 1200px; }
   .hero__name { font-size: clamp(2.6rem, 14vw, 4.5rem); }
   .vignette { background: linear-gradient(to bottom, transparent 30%, rgba(6,7,11,.9) 100%); }
   .card { background: rgba(16, 19, 30, 0.78); }
+  .indicator { right: 8px; }
+  .indicator__bar { height: 60px; }
+  .indicator__name { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; translate: none; rotate: none; transition: none; }
+  .reveal, .char { opacity: 1 !important; translate: none !important; rotate: none !important; scale: none !important; filter: none !important; transition: none !important; }
 }
