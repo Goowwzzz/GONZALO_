@@ -148,8 +148,10 @@ main, .footer, .nav { position: relative; z-index: 2; }
 }
 .toast.show { transform: translate(-50%, 0); }
 
-.reveal { opacity: 0; translate: 0 40px; transition: opacity .8s, translate .8s; }
-.reveal.visible { opacity: 1; translate: 0 0; }
+/* Las tarjetas entran girando en 3D (se ve en celular y PC) */
+body { perspective: 1200px; }
+.reveal { opacity: 0; translate: 0 50px; rotate: x 28deg; transition: opacity .9s, translate .9s cubic-bezier(.2,.8,.2,1), rotate .9s cubic-bezier(.2,.8,.2,1); }
+.reveal.visible { opacity: 1; translate: 0 0; rotate: x 0deg; }
 
 @keyframes blink { 50% { opacity: 0; } }
 
@@ -167,8 +169,13 @@ main, .footer, .nav { position: relative; z-index: 2; }
   .grid--3, .grid--4 { grid-template-columns: 1fr; }
   .section { padding: 80px 16px; }
   .outline { -webkit-text-stroke: 1.5px var(--cyan); }
+  /* El texto del inicio va abajo para que se vea la escena 3D arriba */
+  .hero { justify-content: flex-end; padding-bottom: 110px; }
+  .hero__name { font-size: clamp(2.6rem, 14vw, 4.5rem); }
+  .vignette { background: linear-gradient(to bottom, transparent 30%, rgba(6,7,11,.9) 100%); }
+  .card { background: rgba(16, 19, 30, 0.78); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; translate: none; transition: none; }
+  .reveal { opacity: 1; translate: none; rotate: none; transition: none; }
 }

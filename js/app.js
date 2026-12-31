@@ -27,8 +27,21 @@
 
   // Tarjetas con inclinación 3D
   const fine = window.matchMedia("(pointer: fine)").matches;
+  if (!fine) {
+    document.querySelector(".hero__hint").textContent = "↓ desliza · toca la pantalla o inclina tu celular";
+  }
   document.querySelectorAll(".tilt").forEach((card) => {
-    if (!fine) return;
+    if (!fine) {
+      // En celular: al tocar, la tarjeta se inclina hacia el dedo
+      card.addEventListener("touchstart", (e) => {
+        const r = card.getBoundingClientRect(), t = e.touches[0];
+        const x = (t.clientX - r.left) / r.width - 0.5;
+        const y = (t.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(700px) rotateY(${x * 14}deg) rotateX(${-y * 14}deg) scale(.98)`;
+      }, { passive: true });
+      ["touchend", "touchcancel"].forEach((ev) => card.addEventListener(ev, () => { card.style.transform = ""; }));
+      return;
+    }
     card.addEventListener("pointermove", (e) => {
       const r = card.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5;

@@ -82,10 +82,32 @@ const smoothMouse = new THREE.Vector2();
 const raycaster = new THREE.Raycaster();
 const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 const hit = new THREE.Vector3();
+const isTouch = window.matchMedia("(pointer: coarse)").matches;
+let lastTouch = -10;
+function setPointer(cx, cy) {
+  mouse.x = (cx / innerWidth) * 2 - 1;
+  mouse.y = -(cy / innerHeight) * 2 + 1;
+}
 window.addEventListener("pointermove", (e) => {
-  mouse.x = (e.clientX / innerWidth) * 2 - 1;
-  mouse.y = -(e.clientY / innerHeight) * 2 + 1;
+  if (e.pointerType === "mouse") setPointer(e.clientX, e.clientY);
 });
+// En celular: el dedo también mueve los bloques
+["touchstart", "touchmove"].forEach((ev) =>
+  window.addEventListener(ev, (e) => {
+    const t0 = e.touches[0];
+    if (t0) { setPointer(t0.clientX, t0.clientY); lastTouch = clock.getElapsedTime(); }
+  }, { passive: true })
+);
+// Inclinación del teléfono = movimiento de cámara
+const tilt = new THREE.Vector2();
+window.addEventListener("deviceorientation", (e) => {
+  if (e.gamma == null) return;
+  tilt.set(THREE.MathUtils.clamp(e.gamma / 30, -1, 1), THREE.MathUtils.clamp((e.beta - 45) / 30, -1, 1));
+});
+// iOS pide permiso para el giroscopio: se solicita en el primer toque
+if (typeof DeviceOrientationEvent !== "undefined" && DeviceOrientationEvent.requestPermission) {
+  window.addEventListener("touchend", () => DeviceOrientationEvent.requestPermission().catch(() => {}), { once: true });
+}
 
 let scrollP = 0;
 window.addEventListener("scroll", () => {
@@ -95,7 +117,7 @@ window.addEventListener("scroll", () => {
 
 function resize() {
   const a = innerWidth / innerHeight;
-  const v = innerWidth < 700 ? VIEW * 1.4 : VIEW;
+  const v = a < 1 ? VIEW * 0.75 / a ** 0.35 : VIEW; // en vertical, bloques más grandes
   camera.left = -v * a; camera.right = v * a; camera.top = v; camera.bottom = -v;
   camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight, false);
@@ -108,14 +130,21 @@ const clock = new THREE.Clock();
 
 function animate() {
   const t = reduced ? 0 : clock.getElapsedTime();
+
+  // Sin mouse: un "cursor virtual" recorre la ciudad solo
+  if (isTouch && t - lastTouch > 2.5) {
+    mouse.set(Math.sin(t * 0.45) * 0.6, Math.sin(t * 0.7 + 1) * 0.45 - 0.1);
+  }
   smoothMouse.lerp(mouse, 0.08);
 
-  // La cámara gira con el scroll y se inclina con el mouse
-  const angle = Math.PI / 4 + scrollP * Math.PI * 1.2 + smoothMouse.x * 0.15;
-  placeCamera(angle, 32 + smoothMouse.y * 4 - scrollP * 10);
+  // La cámara gira con el scroll y se inclina con el mouse o el giroscopio
+  const px = isTouch ? tilt.x : smoothMouse.x;
+  const py = isTouch ? tilt.y : smoothMouse.y;
+  const angle = Math.PI / 4 + scrollP * Math.PI * 1.2 + px * 0.25 + (isTouch && !reduced ? Math.sin(t * 0.2) * 0.15 : 0);
+  placeCamera(angle, 32 + py * 4 - scrollP * 10);
 
   // Punto del mouse sobre el suelo
-  raycaster.setFromCamera(mouse, camera);
+  raycaster.setFromCamera(isTouch ? smoothMouse : mouse, camera);
   const hasHit = raycaster.ray.intersectPlane(plane, hit);
 
   cells.forEach((c, idx) => {
